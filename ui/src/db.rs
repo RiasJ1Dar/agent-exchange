@@ -160,7 +160,7 @@ fn classify(err: rusqlite::Error, path: &Path, path_exists: bool) -> DbError {
     if let rusqlite::Error::SqliteFailure(inner, ref msg) = err {
         let detail = msg.clone().unwrap_or_else(|| inner.to_string());
         let wal = matches!(
-            inner.extended_code,
+            inner.extended_code.get(),
             SQLITE_READONLY_RECOVERY | SQLITE_READONLY_CANTINIT | SQLITE_READONLY_DIRECTORY
         ) || (inner.code == rusqlite::ErrorCode::CannotOpen && path_exists);
         if wal {
